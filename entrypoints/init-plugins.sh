@@ -104,8 +104,11 @@ main() {
 		#fi
 
 		#修改accelator log report
-		if [ -n "$steam64" ]; then
-			sed -i "s/1111111111/$steam64/g" /home/louis/l4d2/left4dead2/addons/sourcemod/configs/core.cfg
+		if [ -n "$steam64" ] && [ -f /home/louis/l4d2/left4dead2/addons/sourcemod/configs/core.cfg ]; then
+			local escaped_steam64="${steam64//\\/\\\\}"
+			escaped_steam64="${escaped_steam64//\//\\/}"
+			escaped_steam64="${escaped_steam64//&/\\&}"
+			sed -i -E "s/^([[:space:]]*\"MinidumpAccount\"[[:space:]]+)\"[^\"]*\"/\1\"$escaped_steam64\"/" /home/louis/l4d2/left4dead2/addons/sourcemod/configs/core.cfg
 		fi
 
 		#修改updaterfrequence
